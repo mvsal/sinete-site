@@ -352,6 +352,7 @@ footer.site{background:var(--navy-deep);color:#9fb1c3;padding-block:48px 32px;fo
       <a href="#para-quem">Para quem</a>
       <a href="#servicos">Serviços</a>
       <a href="#formatos">Como contratar</a>
+      <a href="boletim.html">Boletim</a>
       <a href="#duvidas">Dúvidas</a>
       <a class="btn btn-navy" href="#contato">Fale com a Sinete</a>
     </nav>
@@ -500,6 +501,14 @@ footer.site{background:var(--navy-deep);color:#9fb1c3;padding-block:48px 32px;fo
           <p>Preparamos a defesa e os recursos da sua empresa.</p>
         </div>
         <a class="btn btn-gold" href="https://wa.me/5585996732111?text=Ol%C3%A1%21%20Minha%20empresa%20foi%20notificada%20em%20um%20processo%20de%20penalidade%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">Falar sobre o caso<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </aside>
+      <aside class="penalty" aria-labelledby="t-bol">
+        <span class="pen-ic"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+        <div>
+          <h3 id="t-bol">Boletim de Oportunidades</h3>
+          <p>Assinatura mensal: toda terça e sexta, as licitações compatíveis com o que sua empresa fornece, já selecionadas pela nossa equipe.</p>
+        </div>
+        <a class="btn btn-gold" href="boletim.html">Conhecer o boletim<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </aside>
     </div>
   </section>
@@ -666,6 +675,9 @@ footer.site{background:var(--navy-deep);color:#9fb1c3;padding-block:48px 32px;fo
           <li><a href="#formatos">Como contratar</a></li>
           <li><a href="#sobre">A Sinete</a></li>
           <li><a href="#duvidas">Dúvidas frequentes</a></li>
+          <li><a href="boletim.html">Boletim de Oportunidades</a></li>
+          <li><a href="termos.html">Termos de uso</a></li>
+          <li><a href="privacidade.html">Aviso de privacidade</a></li>
         </ul>
       </div>
       <div>
@@ -702,7 +714,7 @@ footer.site{background:var(--navy-deep);color:#9fb1c3;padding-block:48px 32px;fo
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
   // Menu principal: marca a seção atual
-  var navLinks=[].slice.call(nav.querySelectorAll('a:not(.btn)'));
+  var navLinks=[].slice.call(nav.querySelectorAll('a:not(.btn)')).filter(function(a){return a.hash;});
   if('IntersectionObserver' in window){
     var io2=new IntersectionObserver(function(entries){
       entries.forEach(function(en){
