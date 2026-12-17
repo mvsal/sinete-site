@@ -306,6 +306,150 @@ footer.site{background:var(--navy-deep);color:#9fb1c3;padding-block:48px 32px;fo
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* ===== Dez/2026: vitrines no topo, Boletim, impugnações/recursos/defesas e efeitos nos botões ===== */
+/* B1 brilho nos botões dourados, B3 preenchimento nos botões vazados, B4 brilho no botão do topo */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn-gold::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffffa8 50%,transparent 70%);transform:translateX(-120%);transition:transform .75s ease;pointer-events:none}
+.btn-gold:hover::after,.btn-gold:focus-visible::after{transform:translateX(120%)}
+.btn-ghost{transition:color .35s ease,border-color .35s ease,transform .18s ease}
+.btn-ghost::before{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.6,0,.2,1);z-index:-1}
+.btn-ghost:hover,.btn-ghost:focus-visible{color:var(--navy-deep);border-color:var(--gold)}
+.btn-ghost:hover::before,.btn-ghost:focus-visible::before{transform:scaleX(1)}
+header.site .btn-navy{transition:box-shadow .4s ease,background-color .2s,transform .18s}
+header.site .btn-navy:hover,header.site .btn-navy:focus-visible{box-shadow:0 0 0 2px var(--gold),0 0 22px #c9a15b8c}
+
+/* Topo com duas vitrines */
+.showcase{position:relative;z-index:1}
+.tabs{display:flex;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:clamp(20px,3vw,34px) auto 0;padding:6px;background:#ffffff0d;border-radius:40px}
+.tab{position:relative;display:flex;align-items:center;justify-content:center;padding:12px 28px 14px;background:none;border:0;border-radius:40px;color:#9fb1c3;font:inherit;text-align:center;cursor:pointer;min-height:54px;transition:color .25s,background-color .25s}
+
+.tab strong{font-size:1.12rem;font-weight:900;color:inherit;display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:-.005em}
+.tab span{display:none}
+.tab .new{font-size:.72rem;font-weight:900;color:var(--navy-deep);background:var(--gold);border-radius:20px;padding:2px 9px;letter-spacing:.02em}
+.tab[aria-selected="true"]{color:#fff;background:#ffffff17}
+.tab:hover{color:#dbe4ed}
+.tab .prog{position:absolute;left:28px;right:28px;bottom:6px;height:2px;border-radius:2px;background:transparent;overflow:hidden}
+
+.tab .prog i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.tab[aria-selected="true"] .prog i{transform:scaleX(1)}
+.showcase.auto .tab[aria-selected="true"] .prog i{animation:prog 9s linear both}
+.showcase.auto:has(.tabs:hover,.ficha:hover,.actions:hover,:focus-visible) .prog i{animation-play-state:paused}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.panels{display:grid}
+.panel{grid-area:1/1;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1),visibility .55s}
+.panel[hidden]{display:grid}
+.panel.off{opacity:0;transform:translateX(28px);visibility:hidden;pointer-events:none}
+.panel.off.left{transform:translateX(-28px)}
+.panel .hero-grid{padding-top:clamp(36px,5vw,64px)}
+.hero h2.h1{font-size:clamp(2.1rem,4vw,3.3rem);color:#fff;max-width:17ch}
+.hero h2.h1 em{font-style:normal;color:var(--gold-light)}
+.bfacts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;color:#dbe4ed;font-size:.98rem}
+.bfacts li{display:flex;gap:8px;align-items:center}
+.bfacts svg{width:18px;height:18px;color:var(--gold)}
+
+/* Serviços: 5 cartões em grade 6 colunas */
+.svc-grid.five{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:auto}
+.svc-grid.five .svc{grid-column:span 2}
+.svc-grid.five .svc:nth-child(n+4){grid-column:span 3}
+
+/* Impugnações, recursos e defesas */
+.juri{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 48px;align-items:center;padding:clamp(26px,3.5vw,40px);background:var(--navy);color:#c9d5e1;position:relative;overflow:hidden}
+.juri h3{color:#fff;font-size:clamp(1.3rem,2vw,1.6rem);margin-bottom:10px}
+.juri p{font-size:1rem}
+.juri .btn{margin-top:22px}
+.juri ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.juri li{display:flex;gap:12px;align-items:center;padding:14px 16px;background:#ffffff0d;border:1px solid var(--line-dark);color:#fff;font-weight:700;font-size:.98rem;transition:border-color .25s,background .25s}
+.juri li:hover{border-color:#c9a15b88;background:#ffffff14}
+.juri li svg{width:22px;height:22px;color:var(--gold);flex:none}
+
+/* Faixa do Boletim com planos (A5: cartões com inclinação) */
+.bol{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.bsteps{display:grid;gap:0;margin-top:6px}
+.bsteps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.bsteps li:first-child{border-top:0}
+.bsteps .n{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);color:var(--navy);font-weight:900;display:grid;place-items:center}
+.bsteps h3{font-size:1.08rem}
+.bsteps p{color:var(--muted);font-size:1rem;margin-top:2px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;perspective:1000px}
+.plan{background:var(--navy);color:#c9d5e1;padding:26px 22px;display:flex;flex-direction:column;gap:6px;border-radius:6px;transition:transform .2s ease-out,box-shadow .3s;box-shadow:0 14px 30px #0b2d4f2e;transform-style:preserve-3d;will-change:transform}
+.plan.feat{background:var(--navy-deep);box-shadow:0 0 0 2px var(--gold),0 18px 36px #0b2d4f40}
+.plan .pn{color:var(--gold-light);font-weight:900;font-size:1.25rem}
+.plan .tagf{align-self:flex-start;font-size:.75rem;font-weight:900;background:var(--gold);color:var(--navy-deep);padding:2px 9px;border-radius:20px;margin-bottom:2px}
+.plan .qty{color:#fff;font-weight:900;font-size:1.05rem;line-height:1.3}
+.plan .avg{font-size:.92rem}
+.plan .old{margin-top:auto;padding-top:14px}.plan .price{margin-top:4px;color:#fff;font-weight:900;font-size:2rem;line-height:1}
+.plan .price small{font-size:.95rem;font-weight:400;color:#c9d5e1}
+.plan .old{font-size:.9rem;text-decoration:line-through;color:#9fb1c3}
+.plan .consult{margin-top:auto;padding-top:14px;color:#fff;font-weight:900;font-size:1.35rem}
+.plans-note{margin-top:16px;font-size:.95rem;color:var(--muted)}
+.bol-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px;align-items:center}
+.link-arrow{font-weight:900;color:var(--navy);text-decoration:none;display:inline-flex;gap:8px;align-items:center;min-height:44px}
+.link-arrow svg{width:20px;height:20px;transition:transform .3s}
+.link-arrow:hover svg{transform:translateX(5px)}
+
+
+/* Ficha do boletim (mesmo desenho do relatório enviado aos clientes) */
+.ficha{margin:0;background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 30px 60px #00000059,0 0 0 1px #ffffff1a;overflow:hidden;width:100%;max-width:500px;justify-self:end;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.f-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:var(--navy);color:#fff;position:relative}
+.f-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gold)}
+.f-rot{font-weight:900;font-size:.95rem}
+.f-ex{font-size:.78rem;color:#c9d5e1}
+.ficha .op{margin:16px;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:6px;padding:14px 16px}
+.op-topo{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.op-num{font-size:.7rem;font-weight:900;letter-spacing:.06em;color:var(--gold-ink)}
+.ficha h3{font-size:.98rem;margin:2px 0 4px;color:var(--navy)}
+.ficha .objeto{font-size:.85rem;line-height:1.45}
+.op-lado{text-align:right;flex:none}
+.op-valor{font-weight:900;color:var(--navy);font-size:1rem;white-space:nowrap}
+.op-data{font-size:.78rem;color:var(--muted);margin-top:2px;white-space:nowrap}
+.marcas{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.marca{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:20px;background:#e8eef5;color:var(--navy)}
+.marca.dourada{background:#f5ecd9;color:var(--gold-ink)}
+.ficha .campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 18px;margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:.8rem}
+.ficha dt,.f-r{font-size:.68rem;color:var(--muted)}
+.ficha dd{margin:0;font-weight:700;line-height:1.3}
+.itens{margin-top:10px;font-size:.78rem}
+.itens ul{margin-top:3px;display:grid;gap:2px}
+.itens li{padding-left:12px;position:relative;line-height:1.4}
+.itens li::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.itens li span{color:var(--muted);white-space:nowrap}
+.f-links{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:.78rem;font-weight:700;color:var(--navy)}
+.f-ruim{margin-left:auto;border:1px solid var(--line);border-radius:20px;padding:1px 10px;font-weight:700;color:var(--muted)}
+@media (max-width:900px){.ficha{justify-self:stretch;max-width:none;margin-top:8px}}
+@media (max-width:480px){.op-topo{flex-direction:column}.op-lado{text-align:left}.f-ruim{margin-left:0}}
+
+/* B6: botão flutuante do WhatsApp que expande (desktop) */
+.fab span{white-space:nowrap}
+@media (min-width:901px){
+  .fab{display:inline-flex;width:58px;height:58px;min-height:0;padding:0;justify-content:center;gap:0;transition:width .4s cubic-bezier(.2,.8,.2,1),gap .4s,padding .4s,box-shadow .3s}
+  .fab span{max-width:0;overflow:hidden;transition:max-width .4s cubic-bezier(.2,.8,.2,1)}
+  .fab:hover,.fab:focus-visible{width:262px;padding:0 22px;gap:10px;box-shadow:0 14px 34px #08233e66}
+  .fab:hover span,.fab:focus-visible span{max-width:220px}
+}
+
+@media (max-width:1080px){.plans{grid-template-columns:minmax(0,1fr)}.plan{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px 14px}.plan .price,.plan .consult{margin-top:0;margin-left:auto;padding-top:0}.plan .old{margin-top:0;padding-top:0;margin-left:auto}}
+@media (max-width:900px){
+  .tabs{width:100%}
+  .tab{flex:1 1 0;padding:10px 12px 14px;min-height:50px}
+  .tab strong{font-size:1rem;flex-wrap:wrap;gap:6px}
+  .tab .prog{left:16px;right:16px;bottom:5px}
+  .tab span{display:none}
+  
+  .panel .trilha-wrap{display:none}
+  .panel.off{display:none}
+  .svc-grid.five{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc-grid.five .svc,.svc-grid.five .svc:nth-child(n+4){grid-column:span 1}
+  .svc-grid.five .svc:last-child{grid-column:1/-1}
+  .juri{grid-template-columns:minmax(0,1fr)}
+  .bol{grid-template-columns:minmax(0,1fr);gap:36px}
+}
+@media (max-width:600px){
+  .svc-grid.five{grid-template-columns:minmax(0,1fr)}
+  .juri ul{grid-template-columns:minmax(0,1fr)}
+  .plan .price,.plan .consult{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){.showcase.auto .prog i{animation:none!important}.panel{transition:none!important}}
 </style>
 </head>
 <body>
@@ -338,6 +482,10 @@ footer.site{background:var(--navy-deep);color:#9fb1c3;padding-block:48px 32px;fo
     <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2.1 0 3 5.8 1.4 5.8 4.3 0 1.3-1.3 2.1-3 2.1-1.3 0-2.4-.6-3-1.5M12 6v1.8M12 16.3V18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.4-7.5 9.5-4.3-1.1-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4.5c0 3 1.5 4.5 3.7 4.8M16 6h3.5c0 3-1.5 4.5-3.7 4.8M12 13v4M8 20h8M9.5 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sinete" viewBox="126.566 61.316 545.367 836.617"><path d="M 659,91 C 659,78 651,70 640,75 L 201,264 C 161,281 140,307 139,346 C 137,395 161,430 202,448 L 572,598 C 613,616 628,641 632,685 C 654,655 662,619 659,582 C 656,540 639,513 584,489 L 329,381 L 604,256 C 640,240 659,208 659,169 Z" fill="#fff"/><path d="M 143,461 L 557,626 C 591,640 604,661 603,683 C 602,720 568,741 538,729 L 202,592 C 161,575 143,545 143,507 Z" fill="#fff"/><path d="M 145,792 C 145,751 159,724 201,706 L 308,670 L 500,746 L 177,882 C 160,891 145,883 145,863 Z" fill="#fff"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   </defs>
 </svg>
 
@@ -352,7 +500,7 @@ footer.site{background:var(--navy-deep);color:#9fb1c3;padding-block:48px 32px;fo
       <a href="#para-quem">Para quem</a>
       <a href="#servicos">Serviços</a>
       <a href="#formatos">Como contratar</a>
-      <a href="boletim.html">Boletim</a>
+      <a href="#boletim">Boletim</a>
       <a href="#duvidas">Dúvidas</a>
       <a class="btn btn-navy" href="#contato">Fale com a Sinete</a>
     </nav>
@@ -361,20 +509,27 @@ footer.site{background:var(--navy-deep);color:#9fb1c3;padding-block:48px 32px;fo
 
 <main id="conteudo">
 
-  <!-- HERO -->
+  <!-- HERO: duas vitrines (Assessoria e Boletim) -->
   <section class="hero" aria-labelledby="h1">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">Sinete Consultoria e Assessoria</span>
-        <h1 id="h1">Assessoria em <em>licitações públicas</em> para empresas que vendem ao governo</h1>
-        <p class="lead">Analisamos editais, organizamos a habilitação, preparamos propostas e acompanhamos a disputa e a execução do contrato. Sua empresa decide com informação clara em cada etapa.</p>
-        <svg class="trilha-m" viewBox="0 0 320 74" role="img" aria-label="Etapas em que atuamos: edital, habilitação, proposta, disputa e contrato"><path d="M34,24 H286" stroke="#c9a15b" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><circle cx="34" cy="24" r="18" fill="#123a60" stroke="#c9a15b" stroke-width="1.5"/><use href="#i-search" x="25" y="15" width="18" height="18" color="#fff"/><text x="34" y="64" text-anchor="middle" class="t3">Edital</text><circle cx="97" cy="24" r="18" fill="#123a60" stroke="#c9a15b" stroke-width="1.5"/><use href="#i-folder" x="88" y="15" width="18" height="18" color="#fff"/><text x="97" y="64" text-anchor="middle" class="t3">Habilitação</text><circle cx="160" cy="24" r="18" fill="#123a60" stroke="#c9a15b" stroke-width="1.5"/><use href="#i-doc" x="151" y="15" width="18" height="18" color="#fff"/><text x="160" y="64" text-anchor="middle" class="t3">Proposta</text><circle cx="223" cy="24" r="18" fill="#123a60" stroke="#c9a15b" stroke-width="1.5"/><use href="#i-gavel" x="214" y="15" width="18" height="18" color="#fff"/><text x="223" y="64" text-anchor="middle" class="t3">Disputa</text><circle cx="286" cy="24" r="18" fill="url(#gGold)" stroke="#c9a15b" stroke-width="1.5"/><use href="#i-contract" x="277" y="15" width="18" height="18" color="#08233e"/><text x="286" y="64" text-anchor="middle" class="t3">Contrato</text></svg>
-        <div class="actions">
-          <a class="btn btn-gold" href="https://wa.me/5585996732111?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Sinete%20e%20quero%20falar%20sobre%20licita%C3%A7%C3%B5es." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>Conversar pelo WhatsApp</a>
-          <a class="btn btn-ghost" href="#servicos">Ver os serviços<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+    <div class="showcase auto" id="showcase">
+      <div class="wrap">
+        <div class="tabs" role="tablist" aria-label="Serviços em destaque">
+          <button class="tab" role="tab" id="tab-a" aria-controls="pan-a" aria-selected="true"><strong>Assessoria completa</strong><span>A Sinete conduz as licitações da sua empresa</span><b class="prog" aria-hidden="true"><i></i></b></button>
+          <button class="tab" role="tab" id="tab-b" aria-controls="pan-b" aria-selected="false" tabindex="-1"><strong>Boletim de Oportunidades <em class="new" style="font-style:normal">Novo</em></strong><span>As licitações do seu ramo, por e-mail</span><b class="prog" aria-hidden="true"><i></i></b></button>
         </div>
       </div>
-
+      <div class="panels">
+        <div class="panel" id="pan-a" role="tabpanel" aria-labelledby="tab-a">
+          <div class="wrap hero-grid">
+            <div>
+              <h1 id="h1">Assessoria em <em>licitações públicas</em> para empresas que vendem ao governo</h1>
+              <p class="lead">Analisamos editais, organizamos a habilitação, preparamos propostas e acompanhamos a disputa e a execução do contrato. Sua empresa decide com informação clara em cada etapa.</p>
+              <svg class="trilha-m" viewBox="0 0 320 74" role="img" aria-label="Etapas em que atuamos: edital, habilitação, proposta, disputa e contrato"><path d="M34,24 H286" stroke="#c9a15b" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><circle cx="34" cy="24" r="18" fill="#123a60" stroke="#c9a15b" stroke-width="1.5"/><use href="#i-search" x="25" y="15" width="18" height="18" color="#fff"/><text x="34" y="64" text-anchor="middle" class="t3">Edital</text><circle cx="97" cy="24" r="18" fill="#123a60" stroke="#c9a15b" stroke-width="1.5"/><use href="#i-folder" x="88" y="15" width="18" height="18" color="#fff"/><text x="97" y="64" text-anchor="middle" class="t3">Habilitação</text><circle cx="160" cy="24" r="18" fill="#123a60" stroke="#c9a15b" stroke-width="1.5"/><use href="#i-doc" x="151" y="15" width="18" height="18" color="#fff"/><text x="160" y="64" text-anchor="middle" class="t3">Proposta</text><circle cx="223" cy="24" r="18" fill="#123a60" stroke="#c9a15b" stroke-width="1.5"/><use href="#i-gavel" x="214" y="15" width="18" height="18" color="#fff"/><text x="223" y="64" text-anchor="middle" class="t3">Disputa</text><circle cx="286" cy="24" r="18" fill="url(#gGold)" stroke="#c9a15b" stroke-width="1.5"/><use href="#i-contract" x="277" y="15" width="18" height="18" color="#08233e"/><text x="286" y="64" text-anchor="middle" class="t3">Contrato</text></svg>
+              <div class="actions">
+                <a class="btn btn-gold" href="https://wa.me/5585996732111?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Sinete%20e%20quero%20falar%20sobre%20licita%C3%A7%C3%B5es." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>Conversar pelo WhatsApp</a>
+                <a class="btn btn-ghost" href="#servicos">Ver os serviços<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+              </div>
+            </div>
       <div class="trilha-wrap">
         <svg class="trilha" viewBox="0 0 420 400" role="img" aria-label="Etapas em que atuamos: edital, habilitação, proposta, disputa e contrato">
           <path d="M190,42 C173.7,54.7 98.7,91.7 92,118 C85.3,144.3 130.7,172.7 150,200 C169.3,227.3 214.3,255.7 208,282 C201.7,308.3 128.0,345.3 112,358" fill="none" stroke="#c9a15b" stroke-opacity=".28" stroke-width="20" stroke-linecap="round"/>
@@ -388,13 +543,64 @@ footer.site{background:var(--navy-deep);color:#9fb1c3;padding-block:48px 32px;fo
           <text x="156" y="356" class="t1">Contrato</text><text x="156" y="376" class="t2">reajuste e reequilíbrio</text>
         </svg>
       </div>
+              </div>
+        </div>
+        <div class="panel off" id="pan-b" role="tabpanel" aria-labelledby="tab-b" inert>
+          <div class="wrap hero-grid">
+            <div>
+              <h2 class="h1">As licitações do seu ramo, <em>selecionadas e conferidas</em>, toda terça e sexta</h2>
+              <p class="lead">Acompanhamos os portais todos os dias e enviamos por e-mail as oportunidades compatíveis com o que sua empresa vende, com as informações do edital já levantadas. Você recebe uma amostra grátis antes de assinar.</p>
+              <ul class="bfacts">
+                <li><svg aria-hidden="true"><use href="#i-mail"/></svg>De 64 a 120 oportunidades por mês</li>
+                <li><svg aria-hidden="true"><use href="#i-coin"/></svg>A partir de R$ 97/mês</li>
+              </ul>
+              <div class="actions">
+                <a class="btn btn-gold" href="boletim.html#cadastro">Quero uma amostra grátis<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn-ghost" href="#boletim">Ver os planos<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+              </div>
+            </div>
+            <figure class="ficha" aria-label="Exemplo de ficha do boletim, com dados fictícios">
+              <div class="f-head"><span class="f-rot">Boletim de Oportunidades</span><span class="f-ex">Exemplo com dados fictícios</span></div>
+              <article class="op">
+                <div class="op-topo">
+                  <div>
+                    <span class="op-num">Oportunidade 1</span>
+                    <h3>Secretaria Estadual de Saúde, Natal/RN</h3>
+                    <p class="objeto">Aquisição de equipamentos de proteção individual (máscaras N95, aventais e toucas) para a rede hospitalar estadual.</p>
+                  </div>
+                  <div class="op-lado">
+                    <p class="op-valor">R$ 912.450,00</p>
+                    <p class="op-data">Disputa: <span class="f-data"></span></p>
+                  </div>
+                </div>
+                <div class="marcas"><span class="marca dourada">ME/EPP: lotes mistos</span><span class="marca">Exige amostra</span><span class="marca">Exige garantia</span><span class="marca">Registro de preços</span></div>
+                <dl class="campos">
+                  <div><dt>Modalidade</dt><dd>Pregão eletrônico</dd></div>
+                  <div><dt>Plataforma de disputa</dt><dd>Compras.gov.br</dd></div>
+                  <div><dt>Modo de disputa</dt><dd>Aberto e fechado</dd></div>
+                  <div><dt>Critério de julgamento</dt><dd>Menor preço por item</dd></div>
+                  <div><dt>Amostra</dt><dd>Sim</dd></div>
+                  <div><dt>Garantia</dt><dd>Sim, contratual (5%)</dd></div>
+                </dl>
+                <div class="itens"><span class="f-r">Itens de interesse</span>
+                  <ul>
+                    <li>Item 1: máscara de proteção respiratória PFF2/N95 <span>(60.000 un., R$ 186.000,00)</span></li>
+                    <li>Item 4: avental descartável em TNT, gramatura 30 <span>(90.000 un., R$ 243.000,00)</span></li>
+                  </ul>
+                </div>
+                <div class="f-links"><span>Ver no PNCP ↗</span><span>Baixar o edital ↗</span><span class="f-ruim">Sinalizar oportunidade ruim</span></div>
+              </article>
+            </figure>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="wrap hero-facts">
       <ul>
         <li><svg aria-hidden="true"><use href="#i-map"/></svg><span><strong>Atendimento em todo o Brasil</strong>Acompanhamento remoto</span></li>
-        <li><svg aria-hidden="true"><use href="#i-team"/></svg><span><strong>Dois formatos</strong>Assessoria completa ou capacitação</span></li>
-        <li><svg aria-hidden="true"><use href="#i-shield"/></svg><span><strong>Defesa em penalidades</strong>Quando o órgão abre processo contra a empresa</span></li>
+        <li><svg aria-hidden="true"><use href="#i-team"/></svg><span><strong>Dois formatos de assessoria</strong>Completa ou capacitação da sua equipe</span></li>
+        <li><svg aria-hidden="true"><use href="#i-gavel"/></svg><span><strong>Impugnações, recursos e defesas</strong>Avulso ou junto com a assessoria</span></li>
       </ul>
     </div>
   </section>
@@ -462,7 +668,7 @@ footer.site{background:var(--navy-deep);color:#9fb1c3;padding-block:48px 32px;fo
         <p class="lead">Contrate o acompanhamento completo ou só a etapa de que sua empresa precisa.</p>
       </div>
 
-      <div class="svc-grid">
+      <div class="svc-grid five">
         <article class="svc">
           <div class="top"><span class="si"><svg aria-hidden="true"><use href="#i-search"/></svg></span><span class="ph mono">Antes da disputa</span></div>
           <h3>Captação e análise de editais</h3>
@@ -484,32 +690,61 @@ footer.site{background:var(--navy-deep);color:#9fb1c3;padding-block:48px 32px;fo
           <p>Acompanhamos a sessão e enviamos lances dentro dos limites que você definir.</p>
         </article>
         <article class="svc">
-          <div class="top"><span class="si"><svg aria-hidden="true"><use href="#i-gavel"/></svg></span><span class="ph mono">Antes e na disputa</span></div>
-          <h3>Impugnações e recursos</h3>
-          <p>Preparamos esclarecimentos, impugnações e recursos quando o edital ou uma decisão prejudica a empresa.</p>
-        </article>
-        <article class="svc">
           <div class="top"><span class="si"><svg aria-hidden="true"><use href="#i-contract"/></svg></span><span class="ph mono">Após a contratação</span></div>
           <h3>Acompanhamento contratual</h3>
           <p>Cuidamos de pedidos de reajuste, repactuação e reequilíbrio durante a execução do contrato.</p>
         </article>
       </div>
-      <aside class="penalty" aria-labelledby="t-pen">
-        <span class="pen-ic"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+      <aside class="juri" aria-labelledby="t-juri">
         <div>
-          <h3 id="t-pen">Notificado em processo de penalidade?</h3>
-          <p>Preparamos a defesa e os recursos da sua empresa.</p>
+          <h3 id="t-juri">Impugnações, recursos e defesas</h3>
+          <p>Quando o edital, uma decisão do pregoeiro ou o próprio órgão coloca a empresa em risco, preparamos a peça e acompanhamos o caso. Contrate de forma avulsa ou junto com a assessoria.</p>
+          <a class="btn btn-ghost" href="https://wa.me/5585996732111?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20sobre%20uma%20impugna%C3%A7%C3%A3o%2C%20recurso%20ou%20defesa%20em%20licita%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar sobre o caso<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <a class="btn btn-gold" href="https://wa.me/5585996732111?text=Ol%C3%A1%21%20Minha%20empresa%20foi%20notificada%20em%20um%20processo%20de%20penalidade%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">Falar sobre o caso<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-q"/></svg>Pedido de esclarecimento</li>
+          <li><svg aria-hidden="true"><use href="#i-doc"/></svg>Impugnação de edital</li>
+          <li><svg aria-hidden="true"><use href="#i-gavel"/></svg>Recurso administrativo</li>
+          <li><svg aria-hidden="true"><use href="#i-retry"/></svg>Contrarrazões de recurso</li>
+          <li><svg aria-hidden="true"><use href="#i-shield"/></svg>Defesa em processo de penalidade</li>
+          <li><svg aria-hidden="true"><use href="#i-contract"/></svg>Reajuste e reequilíbrio do contrato</li>
+        </ul>
       </aside>
-      <aside class="penalty" aria-labelledby="t-bol">
-        <span class="pen-ic"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+    </div>
+  </section>
+
+  <!-- BOLETIM -->
+  <section class="band" id="boletim" aria-labelledby="t-bol">
+    <div class="wrap">
+      <div class="section-head">
         <div>
-          <h3 id="t-bol">Boletim de Oportunidades</h3>
-          <p>Assinatura mensal: toda terça e sexta, as licitações compatíveis com o que sua empresa fornece, já selecionadas pela nossa equipe.</p>
+          <span class="eyebrow">Boletim de Oportunidades</span>
+          <h2 id="t-bol">Para quem prefere participar por conta própria</h2>
         </div>
-        <a class="btn btn-gold" href="boletim.html">Conhecer o boletim<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </aside>
+        <p class="lead">Nós encontramos e conferimos as licitações do seu ramo. A decisão de participar, o preço e a proposta continuam com a sua empresa.</p>
+      </div>
+      <div class="bol">
+        <div>
+          <ol class="bsteps">
+            <li><span class="n">1</span><div><h3>Cadastro</h3><p>Você conta o que sua empresa fornece ao governo.</p></div></li>
+            <li><span class="n">2</span><div><h3>Conversa de 30 minutos</h3><p>Entendemos seus produtos, estados de atuação e o que não interessa receber.</p></div></li>
+            <li><span class="n">3</span><div><h3>Amostra grátis</h3><p>Configuramos a busca e enviamos um boletim de amostra, sem compromisso.</p></div></li>
+            <li><span class="n">4</span><div><h3>Assinatura</h3><p>Se fizer sentido, você escolhe o plano e passa a receber toda terça e sexta.</p></div></li>
+          </ol>
+        </div>
+        <div>
+          <div class="plans" id="plans">
+            <article class="plan"><span class="pn">Essencial</span><span class="qty">até 64 oportunidades por mês</span><span class="avg">em média 8 por boletim</span><span class="old">R$ 127</span><span class="price">R$ 97 <small>/mês</small></span></article>
+            <article class="plan feat"><span class="tagf">Mais completo</span><span class="pn">Profissional</span><span class="qty">até 120 oportunidades por mês</span><span class="avg">em média 15, com amostra e garantia</span><span class="old">R$ 179</span><span class="price">R$ 149 <small>/mês</small></span></article>
+            <article class="plan"><span class="pn">Sob medida</span><span class="qty">volume combinado com a sua empresa</span><span class="avg">para muitos estados ou linhas de produto</span><span class="consult">Sob consulta</span></article>
+          </div>
+          <p class="plans-note">Preço de lançamento para as 10 primeiras empresas, garantido por 12 meses.</p>
+          <div class="bol-actions">
+            <a class="btn btn-gold" href="boletim.html#cadastro">Quero uma amostra grátis<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="link-arrow" href="boletim.html">Ver todos os detalhes do boletim<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -698,7 +933,7 @@ footer.site{background:var(--navy-deep);color:#9fb1c3;padding-block:48px 32px;fo
   </div>
 </footer>
 
-<a class="fab" href="https://wa.me/5585996732111?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Sinete%20e%20quero%20falar%20sobre%20licita%C3%A7%C3%B5es." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
+<a class="fab" aria-label="Conversar pelo WhatsApp" href="https://wa.me/5585996732111?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Sinete%20e%20quero%20falar%20sobre%20licita%C3%A7%C3%B5es." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg><span>Conversar pelo WhatsApp</span></a>
 
 <script>
 (function(){
@@ -723,6 +958,45 @@ footer.site{background:var(--navy-deep);color:#9fb1c3;padding-block:48px 32px;fo
       });
     },{rootMargin:'-40% 0px -55% 0px'});
     navLinks.forEach(function(a){var s=document.querySelector(a.hash);if(s)io2.observe(s);});
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* Vitrine: abas com troca automática a cada 9 s, pausa ao passar o mouse e para de vez quando a pessoa escolhe uma aba */
+  var sc=document.getElementById('showcase'),tabs=[].slice.call(sc.querySelectorAll('.tab')),pans=[].slice.call(sc.querySelectorAll('.panel'));
+  var cur=0;
+  function show(i,user){
+    if(i===cur)return;
+    var dir=i>cur;
+    tabs.forEach(function(t,k){t.setAttribute('aria-selected',String(k===i));t.tabIndex=k===i?0:-1;});
+    pans.forEach(function(p,k){
+      var on=k===i;p.classList.toggle('off',!on);p.classList.toggle('left',!on&&((k<i)===dir));
+      if(on)p.removeAttribute('inert');else p.setAttribute('inert','');
+    });
+    cur=i;
+    if(user)sc.classList.remove('auto');
+    else{tabs[i].querySelector('.prog i').style.animation='none';void tabs[i].offsetWidth;tabs[i].querySelector('.prog i').style.animation='';}
+  }
+  tabs.forEach(function(t,k){
+    t.addEventListener('click',function(){show(k,true);});
+    t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=(k+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;show(n,true);tabs[n].focus();e.preventDefault();}});
+    t.querySelector('.prog i').addEventListener('animationend',function(){if(sc.classList.contains('auto'))show((cur+1)%tabs.length,false);});
+  });
+  if(RM||!matchMedia('(min-width:901px)').matches)sc.classList.remove('auto');
+
+  /* Ficha de exemplo: disputa daqui a 7 dias, às 09:30 (como no exemplo do painel) */
+  var d=new Date();d.setDate(d.getDate()+7);
+  [].forEach.call(document.querySelectorAll('.f-data'),function(el){el.textContent=d.toLocaleDateString('pt-BR')+' às 09:30';});
+
+  /* A5: planos inclinam levemente na direção do cursor */
+  if(!RM&&matchMedia('(hover:hover) and (min-width:1081px)').matches){
+    [].forEach.call(document.querySelectorAll('.plan'),function(c){
+      c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='rotateY('+(x*9)+'deg) rotateX('+(-y*9)+'deg) translateY(-4px)';});
+      c.addEventListener('pointerleave',function(){c.style.transform='';});
+    });
   }
 })();
 </script>
